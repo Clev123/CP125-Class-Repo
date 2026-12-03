@@ -1,5 +1,10 @@
 
 def is_valid_multiple(amount):
+    if amount % 10 == 0:
+        return True
+    else:
+        return False
+    
     """
     Checks if the amount is a multiple of RM10.
     """
@@ -7,6 +12,10 @@ def is_valid_multiple(amount):
     pass
 
 def is_balance_sufficient(amount, balance):
+    if amount <= balance:
+        return True
+    else:
+        return False
     """
     Checks if the balance is enough for the withdrawal.
     """
@@ -14,6 +23,16 @@ def is_balance_sufficient(amount, balance):
     pass
 
 def process_withdrawal(amount, balance):
+    valid_multiple = is_valid_multiple(amount)
+    sufficient_balance = is_balance_sufficient(amount,balance)
+    if valid_multiple == True and sufficient_balance == True:
+        new_balance = balance - amount
+        return new_balance
+    elif valid_multiple == False:
+        return "Invalid Amount"
+    else:
+        return "Insufficient Funds"
+
     """
     Processes the withdrawal.
     Returns the new balance if successful.
